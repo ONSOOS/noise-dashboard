@@ -2,7 +2,7 @@
 // The dashboards are kept on this device (IndexedDB); nothing is sent anywhere.
 "use strict";
 
-const VERSION = "1.0";
+const VERSION = "1.1";
 const LEVEL_MIN = -60, LEVEL_MAX = 0, VOLUME_MIN = -40, VOLUME_MAX = 20;
 const PLAYING = "#c42f30";
 const $ = (id) => document.getElementById(id);
@@ -448,6 +448,10 @@ function hold(button, action) {
 // ---------------------------------------------------------------- Start
 
 $("version").textContent = `v${VERSION}`;
+// iPad / iPhone in a Safari tab (not the app on the home screen): the home screen app has other storage
+const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+$("install-hint").classList.toggle("hidden", standalone || !apple);
 $("file").addEventListener("change", (e) => importFile(e.target.files[0]));
 $("back").addEventListener("click", () => { board.stop(); board.record = null; showLibrary(); });
 $("stop").addEventListener("click", () => board.stop());

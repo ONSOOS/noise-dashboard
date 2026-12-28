@@ -22,6 +22,8 @@ html, body { margin: 0; height: 100%; background: var(--page); color: var(--ink)
 .library-body { padding: 16px; overflow: auto; flex: 1; }
 .toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .note { color: var(--ink2); font-size: 13px; }
+.install-hint { background: #fff4d6; border: 1px solid #e8c25a; border-radius: 10px; padding: 10px 14px;
+  line-height: 1.45; max-width: 900px; }
 .message { min-height: 1.2em; font-weight: 600; }
 .message.error { color: #c02020; }
 .list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px;

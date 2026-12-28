@@ -1,5 +1,5 @@
 // Noise Dashboard - offline use: the app itself is kept in the cache. The dashboards are in IndexedDB.
-const CACHE = "noise-dashboard-v1";
+const CACHE = "noise-dashboard-v1-1";
 const FILES = ["./", "index.html", "styles.css", "app.js", "engine-worklet.js", "manifest.webmanifest",
                "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
